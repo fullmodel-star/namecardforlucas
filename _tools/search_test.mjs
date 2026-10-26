@@ -2,7 +2,7 @@
 //   node _tools/search_test.mjs <網址> [截圖資料夾]
 // 名片頁：電話不管有沒有 - ( ) 空格 +886 都比得到、空格分詞 AND、全形半形；CRM 頁：含數字的詞不再亂比電話。
 import { createRequire } from 'node:module';
-const require = createRequire('C:/Users/c0787/Desktop/App專案/04_管理工具/體驗評分/package.json');
+const require = createRequire('C:/Users/c0787/Desktop/App專案/04_管理工具/09_體驗評分/package.json');
 const puppeteer = require('puppeteer-core');
 const url = process.argv[2];
 const out = process.argv[3];
