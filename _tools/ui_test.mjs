@@ -4,7 +4,7 @@
 // 第 2 節起＝改版「青瓷名片匣」的呈現檢查（--flow-only 時略過）。
 // 需要 Chrome 與 puppeteer-core（借用 04_管理工具\體驗評分\node_modules）。
 import { createRequire } from 'node:module';
-const require = createRequire('C:/Users/c0787/Desktop/App專案/04_管理工具/體驗評分/package.json');
+const require = createRequire('C:/Users/c0787/Desktop/App專案/04_管理工具/09_體驗評分/package.json');
 const puppeteer = require('puppeteer-core');
 const url = process.argv[2] || 'http://127.0.0.1:8930/';
 const flowOnly = process.argv.includes('--flow-only');
