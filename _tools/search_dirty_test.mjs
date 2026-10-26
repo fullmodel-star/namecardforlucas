@@ -2,7 +2,7 @@
 //   node _tools/search_dirty_test.mjs <網址>
 // 以前任一張型別不對，搜尋就整個丟例外、畫面停在原清單；第一筆結果也要在鍵盤上方（y<420）。
 import { createRequire } from 'node:module';
-const require = createRequire('C:/Users/c0787/Desktop/App專案/04_管理工具/體驗評分/package.json');
+const require = createRequire('C:/Users/c0787/Desktop/App專案/04_管理工具/09_體驗評分/package.json');
 const puppeteer = require('puppeteer-core');
 const url = process.argv[2];
 const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--no-sandbox'] });
