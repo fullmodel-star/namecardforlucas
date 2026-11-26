@@ -47,7 +47,8 @@
   });
 })();
 /* RL_FRESH_END */
-const CACHE_NAME = 'bizcard-pwa-v75';
+// 2026-11-26：手機主畫面 icon 字放大
+const CACHE_NAME = 'bizcard-pwa-v76';
 // 只預快取「同源」核心檔；跨網域資源(tabler/gsi)交給 runtime 快取，避免 addAll 單一失敗拖垮整個 install
 const ASSETS_TO_CACHE = [
   './',
