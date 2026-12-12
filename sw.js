@@ -49,7 +49,7 @@
 /* RL_FRESH_END */
 // 2026-11-26：手機主畫面 icon 字放大
 // 2026-11-28：安裝圖示換 v5 光影署名版
-const CACHE_NAME = 'bizcard-pwa-v79';
+const CACHE_NAME = 'bizcard-pwa-v80';  // 2026-12-12：開場畫面（專屬插畫版，每次開啟都出現）＋ splash-art.webp 預先快取
 // 只預快取「同源」核心檔；跨網域資源(tabler/gsi)交給 runtime 快取，避免 addAll 單一失敗拖垮整個 install
 const ASSETS_TO_CACHE = [
   './',
@@ -66,6 +66,7 @@ const ASSETS_TO_CACHE = [
   './vendor/tabler-icons/tabler-icons.subset.css',
   './vendor/tabler-icons/fonts/tabler-icons.subset.woff2',
   './favicon-32.png',
+  './splash-art.webp',  // 2026-12-12 開場主圖
   // html2canvas／pdf-lib 改成按功能才載入，但仍預先快取，離線照常可用
   './vendor/html2canvas/html2canvas.min.js',
   './vendor/pdf-lib/pdf-lib.min.js',
