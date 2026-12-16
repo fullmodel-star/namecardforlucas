@@ -49,7 +49,7 @@
 /* RL_FRESH_END */
 // 2026-11-26：手機主畫面 icon 字放大
 // 2026-11-28：安裝圖示換 v5 光影署名版
-const CACHE_NAME = 'bizcard-pwa-v81';  // 2026-12-13：安裝圖示換新（署名放大、主圖大小統一）。v80＝2026-12-12：開場畫面（專屬插畫版，每次開啟都出現）＋ splash-art.webp 預先快取
+const CACHE_NAME = 'bizcard-pwa-v82';  // 2026-12-16：Gemini 新版金鑰與模型更新。前版：2026-12-13：安裝圖示換新（署名放大、主圖大小統一）。v80＝2026-12-12：開場畫面（專屬插畫版，每次開啟都出現）＋ splash-art.webp 預先快取
 // 只預快取「同源」核心檔；跨網域資源(tabler/gsi)交給 runtime 快取，避免 addAll 單一失敗拖垮整個 install
 const ASSETS_TO_CACHE = [
   './',

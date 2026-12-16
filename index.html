@@ -2472,9 +2472,8 @@ window.RL_SPLASH = {"app":"100","variant":"D","name":"名片管理","bg":"#0D152
         <div class="settings-input-group">
           <input type="password" id="settings-api-key" placeholder="貼上您的 Gemini API Key" />
           <select id="settings-gemini-model" aria-label="Gemini 辨識模型" style="max-width:200px;">
-            <option value="gemini-2.5-flash">gemini-2.5-flash (推薦)</option>
-            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-            <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（推薦）</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash（較準、較慢）</option>
           </select>
           <button class="btn btn-primary" onclick="saveGeminiSettings()"><i class="ti ti-device-floppy"></i> 儲存</button>
           <button class="btn" onclick="testGeminiConnection()"><i class="ti ti-plug"></i> 測試連線</button>
@@ -2483,14 +2482,14 @@ window.RL_SPLASH = {"app":"100","variant":"D","name":"名片管理","bg":"#0D152
         <div class="settings-input-group" style="margin-top: 10px; align-items: center; gap: 8px;">
           <label for="settings-gemini-delay" style="font-size:16px; color: var(--text-secondary);">批次辨識間隔：</label>
           <select id="settings-gemini-delay" style="max-width:180px; padding: 6px 10px;">
-            <option value="1">1 秒 (付費版/無限制)</option>
-            <option value="5" selected>5 秒 (免費版 15 RPM)</option>
-            <option value="10">10 秒 (保守防線)</option>
-            <option value="15">15 秒 (非常安全)</option>
-            <option value="20">20 秒 (極度安全)</option>
-            <option value="30">30 秒 (免費 Pro 版 2 RPM)</option>
+            <option value="1">1 秒（已開通付費）</option>
+            <option value="5" selected>5 秒（免費版建議）</option>
+            <option value="10">10 秒（常被擋時）</option>
+            <option value="15">15 秒</option>
+            <option value="20">20 秒</option>
+            <option value="30">30 秒（最慢、最穩）</option>
           </select>
-          <span style="font-size:17px; color: var(--text-tertiary);">免費版建議設定為 5 秒以上，以避免觸發 15 RPM 限制。</span>
+          <span style="font-size:17px; color: var(--text-tertiary);">免費版建議 5 秒以上，太快會被 Google 暫時擋下。</span>
         </div>
         <div id="settings-api-key-status" style="font-size:16px; margin-top:6px; font-weight:500;"></div>
 
@@ -2504,7 +2503,7 @@ window.RL_SPLASH = {"app":"100","variant":"D","name":"名片管理","bg":"#0D152
           <div id="api-key-guide" style="display:none;margin-top:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);overflow:hidden;">
             <!-- 標題列 -->
             <div style="background:var(--accent);color:#fff;padding:10px 14px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;">
-              <i class="ti ti-sparkles"></i> Gemini API Key 申請教學（完全免費）
+              <i class="ti ti-sparkles"></i> Gemini API Key 申請教學（免費申請）
             </div>
             <!-- 步驟內容 -->
             <div style="padding:14px;background:var(--bg-secondary);display:flex;flex-direction:column;gap:12px;">
@@ -2539,7 +2538,7 @@ window.RL_SPLASH = {"app":"100","variant":"D","name":"名片管理","bg":"#0D152
                 <div style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;">3</div>
                 <div>
                   <div style="font-size:17px;font-weight:600;margin-bottom:3px;">複製 API Key</div>
-                  <div style="font-size:16px;color:var(--text-secondary);">金鑰格式為 <code style="background:var(--bg-tertiary);padding:1px 5px;border-radius:3px;font-size:17px;">AIzaSy...</code> 開頭，點旁邊的複製按鈕複製起來。</div>
+                  <div style="font-size:16px;color:var(--text-secondary);">點旁邊的複製按鈕，整串複製。新版金鑰開頭是 <code style="background:var(--bg-tertiary);padding:1px 5px;border-radius:3px;font-size:17px;">AQ.</code>，舊版是 <code style="background:var(--bg-tertiary);padding:1px 5px;border-radius:3px;font-size:17px;">AIza</code>，兩種都能貼。舊版若突然不能用，重建一把就好。</div>
                 </div>
               </div>
 
@@ -2550,7 +2549,7 @@ window.RL_SPLASH = {"app":"100","variant":"D","name":"名片管理","bg":"#0D152
                 <div style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--color-green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;">4</div>
                 <div>
                   <div style="font-size:17px;font-weight:600;margin-bottom:3px;">貼到上方輸入框，按「儲存」</div>
-                  <div style="font-size:16px;color:var(--text-secondary);">回到本 App，把金鑰貼入上方輸入框，按 <strong>「儲存」</strong>，再按 <strong>「測試連線」</strong> 確認正常運作。完成！</div>
+                  <div style="font-size:16px;color:var(--text-secondary);">回到本 App，把金鑰貼入上方輸入框，按 <strong>「儲存」</strong>，再按 <strong>「測試連線」</strong> 確認正常運作。剛建立的金鑰要等約一分鐘才能用。</div>
                 </div>
               </div>
 
@@ -2558,8 +2557,8 @@ window.RL_SPLASH = {"app":"100","variant":"D","name":"名片管理","bg":"#0D152
               <div style="background:var(--color-green-bg,rgba(16,185,129,0.08));border:1px solid var(--color-green,#10b981);border-radius:8px;padding:10px 12px;font-size:16px;">
                 <div style="font-weight:700;color:var(--color-green,#10b981);margin-bottom:4px;"><i class="ti ti-coin"></i> 費用說明</div>
                 <div style="color:var(--text-secondary);line-height:1.7;">
-                  免費額度每天 <strong>1,500 次</strong>請求，一般個人使用完全不會超過。<br>
-                  超過後才會計費（約 $0.000125 USD / 次），基本上不用擔心費用。
+                  Google 有免費額度，實際次數由 Google 決定，會隨模型與時間調整。<br>
+                  沒開通付費的話，用完只會暫停辨識，過一陣子會恢復，不會扣款。
                 </div>
               </div>
             </div>
@@ -3043,7 +3042,9 @@ function getCustomTags() {
 }
 
 function getGeminiApiKey() { return localStorage.getItem('bizcard_gemini_api_key') || ''; }
-function getGeminiModel() { return localStorage.getItem('bizcard_gemini_model') || 'gemini-2.5-flash'; }
+// Google 2026-12 仍提供的模型；以前存的舊模型（1.5／2.0／2.5）一律改用第一個
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+function getGeminiModel() { const m = localStorage.getItem('bizcard_gemini_model'); return GEMINI_MODELS.includes(m) ? m : GEMINI_MODELS[0]; }
 function getGeminiDelay() { return parseInt(localStorage.getItem('bizcard_gemini_delay') || '5', 10); }
 
 // ============================================================================
@@ -3911,12 +3912,44 @@ function processAndResizeImage(fileOrBlob) {
   });
 }
 
+// 呼叫 Gemini：忙線、額度滿或模型停用時自動改用另一個模型。
+// 錯誤分三種：isRateLimit（額度）、isTransient（忙線／斷線，可重試）、isSetupError（金鑰或模型要使用者處理，不是照片的問題）
+async function geminiPost(parts, key, model) {
+  let last;
+  for (const m of [model, ...GEMINI_MODELS.filter(x => x !== model)]) {
+    let resp;
+    try {
+      resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ contents: [{ parts }] }),
+        signal: AbortSignal.timeout(90000)
+      });
+      if (resp.ok) { const data = await resp.json(); data.usedModel = m; return data; }
+    } catch (e) {
+      const err = new Error('連不上 Google 或等太久，請確認網路後再試'); err.isTransient = true; throw err;
+    }
+    const msg = (await resp.json().catch(() => ({}))).error?.message || `HTTP ${resp.status}`;
+    const s = resp.status;
+    if (s === 401 || s === 403 || (s === 400 && /api.?key/i.test(msg))) {
+      last = new Error('金鑰不能用。請確認整串都有貼到；剛建立的金鑰要等約一分鐘；舊金鑰（AIza 開頭）若失效，請到 Google AI Studio 重建一把');
+      last.isSetupError = true; last.status = s; throw last;
+    }
+    const err = new Error(s === 429 ? 'Google 免費額度暫時用完，請稍後再試' : s >= 500 ? 'Google 目前忙線，請過幾分鐘再試' : s === 404 ? '辨識模型已停用，請更新 App' : msg);
+    err.status = s; err.isRateLimit = s === 429; err.isTransient = s >= 500; err.isSetupError = s === 404;
+    if (!(s === 404 || s === 429 || s >= 500)) throw err;
+    if (!last || last.isSetupError) last = err;
+  }
+  throw last;
+}
+function geminiText(data) {
+  return (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
+}
+
 async function callGeminiAI(imageBase64) {
   const key = getGeminiApiKey();
   if (!key) throw new Error('API_KEY_EMPTY');
   
-  const model = getGeminiModel();
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
   
   // 🎯 Prompt 中融入智慧預分類指令與預設的 7 大類別
   const prompt = `你是一個專業的多張名片文字視覺識別與分類專家。請仔細分析這張圖片（圖片中可能包含「一張」或「多張拍在一起」的名片）。
@@ -3940,32 +3973,12 @@ async function callGeminiAI(imageBase64) {
 ]
 注意：不論圖片中只有 1 張還是有多張名片，都請「務必包裹在陣列 [ ] 內」回傳。請不要添加 any \`\`\`json 語法區塊記號，直接回傳乾淨的 JSON 字串。`;
 
-  const resp = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{
-        parts: [
-          { text: prompt },
-          { inlineData: { mimeType: 'image/jpeg', data: imageBase64 } }
-        ]
-      }]
-    })
-  });
-  
-  if (!resp.ok) {
-    const errData = await resp.json().catch(() => ({}));
-    const errMessage = errData.error?.message || `HTTP ${resp.status}`;
-    const isRateLimit = resp.status === 429 || errMessage.toLowerCase().includes('exhausted') || errMessage.toLowerCase().includes('quota') || errMessage.includes('429');
-    const err = new Error(errMessage);
-    err.status = resp.status;
-    err.isRateLimit = isRateLimit;
-    throw err;
-  }
-  
-  const apiData = await resp.json();
+  const apiData = await geminiPost([
+    { text: prompt },
+    { inlineData: { mimeType: 'image/jpeg', data: imageBase64 } }
+  ], key, getGeminiModel());
   const finishReason = apiData.candidates?.[0]?.finishReason;
-  const rawText = apiData.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+  const rawText = geminiText(apiData);
   if (!rawText) {
     // 被截斷/安全阻擋等沒回文字：當暫時性錯誤，讓批次保留照片可重試，而非當「辨識不出」永久丟棄
     if (finishReason && finishReason !== 'STOP') {
@@ -4000,24 +4013,11 @@ async function testGeminiConnection() {
   
   statusEl.textContent = '⚡ 正在發送測試請求...';
   const model = document.getElementById('settings-gemini-model').value;
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
-  
+
   try {
-    const resp = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: "Hello, reply 'OK' if you see this." }] }]
-      })
-    });
-    
-    if (resp.ok) {
-      statusEl.innerHTML = '<span style="color:var(--color-green);">✓ 連線成功！Gemini API 工作正常。</span>';
-      showToast('API Key 測試成功！');
-    } else {
-      const err = await resp.json().catch(() => ({}));
-      throw new Error(err.error?.message || `HTTP 狀態碼 ${resp.status}`);
-    }
+    const data = await geminiPost([{ text: "Hello, reply 'OK' if you see this." }], key, model);
+    statusEl.innerHTML = `<span style="color:var(--color-green);">✓ 連線成功！（使用 ${data.usedModel}）</span>`;
+    showToast('API Key 測試成功！');
   } catch(e) {
     statusEl.innerHTML = `<span style="color:var(--color-red);">✖ 連線失敗：${e.message}</span>`;
   }
@@ -5303,24 +5303,8 @@ ${customPrompt ? `特殊要求/信件重點：${customPrompt}` : ''}
 }`;
 
   try {
-    const model = getGeminiModel();
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
-    
-    const resp = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }]
-      })
-    });
-    
-    if (!resp.ok) {
-      const err = await resp.json().catch(() => ({}));
-      throw new Error(err.error?.message || `HTTP ${resp.status}`);
-    }
-    
-    const apiData = await resp.json();
-    const raw = apiData.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '{}';
+    const apiData = await geminiPost([{ text: prompt }], key, getGeminiModel());
+    const raw = geminiText(apiData) || '{}';
     const clean = raw.replace(/^```json\s*/i, '').replace(/```$/, '').trim();
     const parsed = JSON.parse(clean);
     
@@ -6862,6 +6846,11 @@ async function startBatchProcessing() {
             // 重試用盡仍被限流：還原 wait（不要卡成永久 error，否則下次不再辨識又擋住重匯），暫停批次
             item.status = 'wait'; delete item.errInfo; delete item.cooldownSec; await dbSaveQueueItem(item); isScanning = false;
             alert('⚠️ AI 辨識額度可能已用盡，已暫停。\n剩餘照片已保留，稍後或額度重置後再按「開始辨識」即可續掃。');
+            break;
+          }
+          if (err.isSetupError) {
+            item.status = 'wait'; delete item.errInfo; delete item.cooldownSec; await dbSaveQueueItem(item); isScanning = false;
+            alert('⚠️ ' + err.message + '。\n剩餘照片已保留，處理好後再按「開始辨識」即可續掃。');
             break;
           }
           if (err.message === 'API_KEY_EMPTY') {
