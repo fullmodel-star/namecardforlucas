@@ -3915,17 +3915,19 @@ function processAndResizeImage(fileOrBlob) {
 // 呼叫 Gemini：忙線、額度滿或模型停用時自動改用另一個模型。
 // 錯誤分三種：isRateLimit（額度）、isTransient（忙線／斷線，可重試）、isSetupError（金鑰或模型要使用者處理，不是照片的問題）
 async function geminiPost(parts, key, model) {
-  let last;
-  for (const m of [model, ...GEMINI_MODELS.filter(x => x !== model)]) {
+  let last, busy = '';
+  for (const m of [model, ...GEMINI_MODELS.filter(x => x !== model), '']) {
+    if (!m) { if (!busy) break; await new Promise(r => setTimeout(r, 4000)); }   // 剛才有模型忙線：等 4 秒再試最後一次
+    const use = m || busy;
     let resp;
     try {
-      resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+      resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${use}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify({ contents: [{ parts }] }),
         signal: AbortSignal.timeout(90000)
       });
-      if (resp.ok) { const data = await resp.json(); data.usedModel = m; return data; }
+      if (resp.ok) { const data = await resp.json(); data.usedModel = use; return data; }
     } catch (e) {
       const err = new Error('連不上 Google 或等太久，請確認網路後再試'); err.isTransient = true; throw err;
     }
@@ -3938,6 +3940,7 @@ async function geminiPost(parts, key, model) {
     const err = new Error(s === 429 ? 'Google 免費額度暫時用完，請稍後再試' : s >= 500 ? 'Google 目前忙線，請過幾分鐘再試' : s === 404 ? '辨識模型已停用，請更新 App' : msg);
     err.status = s; err.isRateLimit = s === 429; err.isTransient = s >= 500; err.isSetupError = s === 404;
     if (!(s === 404 || s === 429 || s >= 500)) throw err;
+    if (s >= 500) busy = use;
     if (!last || last.isSetupError) last = err;
   }
   throw last;

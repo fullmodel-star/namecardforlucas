@@ -19,7 +19,8 @@ try {
   }, plan);
   let r = await call([200]); ok(r.r?.[0]?.name === '王小明' && r.rec[0].k === 'AQ.test_key-1234567890' && !r.rec[0].u.includes('key='), '新版 AQ. 金鑰可用、放標頭不放網址，分段回覆接得起來', r);
   for (const c of [503, 429, 404]) { r = await call([c, 200]); ok(r.r?.[0]?.name === '王小明' && r.rec.length === 2 && r.rec[1].u.includes('gemini-3.8-flash'), c + '：自動換備援模型', r); }
-  r = await call([503]); ok(r.t && !r.s && /忙線/.test(r.m), '兩個模型都忙線：算暫時性、可重試', r);
+  r = await call([503, 429, 200]); ok(r.r?.[0]?.name === '王小明' && r.rec.length === 3 && r.rec[2].u.includes('gemini-3.5-flash-lite'), '一個忙線、一個額度滿：等幾秒再試一次就成功', r);
+  r = await call([503]); ok(r.rec.length === 3 && r.t && !r.s && /忙線/.test(r.m), '兩個模型都忙線：算暫時性、可重試', r);
   r = await call([429]); ok(r.l && /額度/.test(r.m), '額度用完：算限流', r);
   for (const c of [400, 401, 403]) { r = await call([c]); ok(r.s && r.rec.length === 1 && /金鑰不能用/.test(r.m), c + '：說金鑰不能用，不算照片問題', r); }
   r = await call([0]); ok(r.t, '斷線：算暫時性', r);
